@@ -1,0 +1,232 @@
+/* BODY */
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    background: #f0f4f8;
+    scroll-behavior: smooth;
+}
+
+/* HEADER */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background: rgba(34,34,34,0.7); /* Semi-transparent */
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px); /* Optional blur for nice effect */
+}
+
+/* LOGO */
+header .logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* NAVIGATION */
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+nav ul li a:hover {
+    text-decoration: underline;
+}
+
+/* HAMBURGER MENU */
+.hamburger {
+    display: none;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+/* ABOUT SECTION */
+.about {
+    padding: 100px 40px 60px 40px; /* top padding increased for sticky header */
+    background: linear-gradient(120deg, #89f7fe, #66a6ff);
+    color: #fff;
+    border-radius: 15px;
+    margin: 40px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.about-container {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+}
+
+.about-img img {
+    width: 250px;
+    border-radius: 50%;
+    border: 5px solid #fff;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+}
+
+/* PROJECTS SECTION */
+.projects {
+    padding: 100px 40px 60px 40px; /* top padding increased for sticky header */
+    background: linear-gradient(135deg, #fdfbfb, #ebedee);
+}
+
+.projects h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 32px;
+    color: #222;
+    text-transform: uppercase;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.project-card {
+    background: #00adb5;
+    color: #fff;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    transition: transform 0.3s, background 0.3s;
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    background: #007c80;
+}
+
+.project-card img {
+    width: 100%;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+.project-card h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.project-card p {
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+/* CONTACT SECTION */
+.contact {
+    padding: 100px 40px 60px 40px;
+    background: linear-gradient(120deg, #fbc2eb, #a6c1ee);
+    border-radius: 15px;
+    margin: 40px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.contact h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    color: #222;
+}
+
+.contact-form {
+    max-width: 500px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.contact-form input,
+.contact-form textarea {
+    margin-bottom: 15px;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.contact-form button {
+    padding: 10px;
+    background: #00adb5;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+.contact-form button:hover {
+    background: #007c80;
+}
+
+/* FOOTER */
+footer {
+    background: #222;
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+}
+
+footer .socials a {
+    margin: 0 10px;
+    color: #fff;
+    font-size: 20px;
+    text-decoration: none;
+}
+
+footer p {
+    margin-top: 10px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+    .project-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .about-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        background: rgba(34,34,34,0.9);
+        top: 60px;
+        right: 0;
+        width: 200px;
+        padding: 10px 0;
+        border-radius: 8px 0 0 8px;
+    }
+
+    nav.show {
+        display: flex;
+    }
+
+    .hamburger {
+        display: block;
+    }
+}
